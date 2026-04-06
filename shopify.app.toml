@@ -2,7 +2,7 @@
 
 client_id = "2fe9612f02b9571a6672a1dacb3d25fc"
 name = "AutoShip"
-application_url = "https://auto-ship-karim.vercel.app"
+application_url = "https://auto-ship-street.vercel.app/"
 embedded = true
 
 [build]
