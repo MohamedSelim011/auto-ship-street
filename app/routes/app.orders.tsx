@@ -21,7 +21,17 @@ export const loader = async ({ request }: LoaderFunctionArgs) => {
     where: {
       shop: session.shop,
       ...(terms.length > 0
-        ? { shopifyOrderNumber: { in: terms.map((t) => (t.startsWith("#") ? t : `#${t}`)) } }
+        ? {
+            OR: terms.flatMap((t) => {
+              const normalized = t.startsWith("#") ? t : `#${t}`;
+              return [
+                { shopifyOrderNumber: { contains: normalized, mode: "insensitive" } },
+                { shopifyOrderNumber: { contains: t, mode: "insensitive" } },
+                { customerName: { contains: t, mode: "insensitive" } },
+                { customerPhone: { contains: t } },
+              ];
+            }),
+          }
         : {}),
     },
     orderBy: { createdAt: "desc" },
