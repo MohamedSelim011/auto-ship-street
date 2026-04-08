@@ -130,10 +130,9 @@ export async function sendOrdersToQP(shop: string, mappingIds: string[]) {
         address: shippingAddress?.address1 ?? "",
         city: cityId,
         total_amount: totalAmount,
-        notes: order.note ?? "",
+        notes: [mapping.shopifyOrderNumber, order.note].filter(Boolean).join(" - "),
         order_date: new Date().toISOString(),
         shipment_contents: lineItemTitles,
-        referenceID: mapping.shopifyOrderNumber,
       });
 
       await prisma.orderMapping.update({
